@@ -1,0 +1,11 @@
+@model Dashboard
+@{ ViewData["Title"] = "Podsumowanie"; }
+<h1>Podsumowanie</h1>
+<dl class="stats">
+    <div><dt>Aktywne sale</dt><dd>@Model.Rooms</dd></div>
+    <div><dt>Oczekujące rezerwacje</dt><dd>@Model.Pending</dd></div>
+    <div><dt>Przyszłe zatwierdzone rezerwacje</dt><dd>@Model.Approved</dd></div>
+    <div><dt>Wszystkie rezerwacje</dt><dd>@Model.Total</dd></div>
+</dl>
+<h2>Ostatnie rezerwacje</h2>
+<partial name="_Reservations" model="Model.Recent" />

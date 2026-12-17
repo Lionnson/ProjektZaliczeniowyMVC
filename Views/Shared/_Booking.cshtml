@@ -1,0 +1,20 @@
+@model Reservation
+<section class="sheet">
+    <h1>Szczegóły rezerwacji</h1>
+    <dl>
+        <dt>Sala</dt><dd>@Model.Service.Name</dd>
+        <dt>Termin</dt><dd>@Model.TimeSlot.StartDateTime.ToString("dd.MM.yyyy, HH:mm") do @Model.TimeSlot.EndDateTime.ToString("HH:mm")</dd>
+        <dt>Cena</dt><dd>@Model.Service.Price.ToString("0.##") zł</dd>
+        <dt>Status</dt><dd><partial name="_ReservationStatus" model="Model.Status" /></dd>
+        <dt>Imię i nazwisko</dt><dd>@Model.CustomerName</dd>
+        @if (ViewContext.RouteData.Values["area"]?.ToString() == "Admin")
+        {
+            <dt>Adres e-mail</dt><dd>@Model.User.Email</dd>
+        }
+        <dt>Telefon</dt><dd>@Model.PhoneNumber</dd>
+        <dt>Uwagi</dt><dd>@(Model.Notes ?? "Brak")</dd>
+        <dt>Data zgłoszenia</dt><dd>@Model.CreatedAt.ToString("dd.MM.yyyy, HH:mm")</dd>
+    </dl>
+    <partial name="_ReservationActions" model="Model" />
+    <p><a asp-action="Index">Wróć do rezerwacji</a></p>
+</section>

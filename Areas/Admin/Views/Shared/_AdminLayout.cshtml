@@ -1,0 +1,31 @@
+@{ var current = ViewContext.RouteData.Values["controller"]?.ToString(); }
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Próba Studio</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script defer src="~/js/site.js" asp-append-version="true"></script>
+</head>
+<body class="admin">
+<header>
+    <div class="container bar">
+        <partial name="_Brand" />
+        <span>Panel administratora</span>
+        <a class="outline" asp-area="" asp-controller="Home" asp-action="Index">Powrót do strony</a>
+    </div>
+    <nav class="container" aria-label="Panel administratora">
+        <a asp-controller="Dashboard" asp-action="Index" class="@(current == "Dashboard" ? "selected" : "")">Podsumowanie</a>
+        <a asp-controller="Services" asp-action="Index" class="@(current == "Services" ? "selected" : "")">Sale</a>
+        <a asp-controller="TimeSlots" asp-action="Index" class="@(current == "TimeSlots" ? "selected" : "")">Terminy</a>
+        <a asp-controller="Reservations" asp-action="Index" class="@(current == "Reservations" ? "selected" : "")">Rezerwacje</a>
+    </nav>
+</header>
+<main class="container">
+    <partial name="_Messages" />
+    @RenderBody()
+</main>
+</body>
+</html>

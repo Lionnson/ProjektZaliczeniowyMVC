@@ -1,0 +1,17 @@
+<div class="account">
+    @if (User.Identity!.IsAuthenticated)
+    {
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Panel administratora</a>
+        }
+        <form method="post" asp-area="" asp-controller="Account" asp-action="Logout">
+            <button class="outline">Wyloguj się</button>
+        </form>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login">Zaloguj się</a>
+        <a class="outline" asp-controller="Account" asp-action="Register">Rejestracja</a>
+    }
+</div>

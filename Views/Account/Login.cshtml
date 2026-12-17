@@ -1,0 +1,10 @@
+@model LoginForm
+@{ ViewData["Title"] = "Logowanie"; }
+<section class="sheet">
+    <h1>Zaloguj się</h1>
+    <form method="post" asp-action="Login">
+        <partial name="_Credentials" model="Model" />
+        <button class="btn">Zaloguj się</button>
+    </form>
+    <p>Nie masz konta? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Zarejestruj się</a></p>
+</section>

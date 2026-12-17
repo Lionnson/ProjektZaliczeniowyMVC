@@ -1,0 +1,32 @@
+@model ServiceForm
+@{
+    var edit = ViewContext.RouteData.Values["action"]?.ToString() == "Edit";
+    var id = ViewContext.RouteData.Values["id"];
+    ViewData["Title"] = edit ? "Edytuj salę" : "Dodaj salę";
+}
+<section class="sheet">
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-action="@(edit ? "Edit" : "Create")" asp-route-id="@id">
+        <div asp-validation-summary="ModelOnly"></div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" maxlength="80" required />
+        <span asp-validation-for="Name"></span>
+        <label asp-for="Description"></label>
+        <input asp-for="Description" class="form-control" maxlength="250" required />
+        <span asp-validation-for="Description"></span>
+        <label asp-for="Equipment"></label>
+        <textarea asp-for="Equipment" class="form-control" maxlength="500" rows="3" required></textarea>
+        <span asp-validation-for="Equipment"></span>
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" type="text" inputmode="decimal" required />
+        <span asp-validation-for="Price"></span>
+        <div class="form-check">
+            <input asp-for="IsActive" class="form-check-input" />
+            <label asp-for="IsActive" class="form-check-label"></label>
+        </div>
+        <div class="actions">
+            <button class="btn">@(edit ? "Zapisz zmiany" : "Dodaj salę")</button>
+            <a asp-action="Index">Wróć</a>
+        </div>
+    </form>
+</section>

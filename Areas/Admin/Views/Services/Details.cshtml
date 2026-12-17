@@ -1,0 +1,22 @@
+@model Service
+@{ ViewData["Title"] = Model.Name; }
+<section class="sheet">
+    <h1>@Model.Name</h1>
+    <p class="equipment">@Model.Description</p>
+    <p>@Model.Price.ToString("0.##") zł za godzinę</p>
+    <p>@(Model.IsActive ? "Sala aktywna" : "Sala nieaktywna")</p>
+    @if (ViewBag.HasSlots)
+    {
+        <p>Sala ma powiązane terminy. Możesz ją dezaktywować w formularzu edycji.</p>
+    }
+    <div class="actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id">Edytuj</a>
+        @if (!ViewBag.HasSlots)
+        {
+            <form method="post" asp-action="Delete" asp-route-id="@Model.Id" data-confirm="Usunąć salę?">
+                <button class="link">Usuń salę</button>
+            </form>
+        }
+        <a asp-action="Index">Wróć do sal</a>
+    </div>
+</section>

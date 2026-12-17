@@ -1,0 +1,32 @@
+@model TimeSlotForm
+@{
+    var edit = ViewContext.RouteData.Values["action"]?.ToString() == "Edit";
+    var id = ViewContext.RouteData.Values["id"];
+    ViewData["Title"] = edit ? "Edytuj termin" : "Dodaj termin";
+}
+<section class="sheet">
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-action="@(edit ? "Edit" : "Create")" asp-route-id="@id">
+        <div asp-validation-summary="ModelOnly"></div>
+        <label asp-for="ServiceId"></label>
+        <select asp-for="ServiceId" class="form-select" required>
+            <option value="">Wybierz salę</option>
+            @foreach (var room in Model.Rooms)
+            {
+                <option value="@room.Id">@room.Name</option>
+            }
+        </select>
+        <span asp-validation-for="ServiceId"></span>
+        <label asp-for="Date"></label>
+        <input asp-for="Date" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+        <span asp-validation-for="Date"></span>
+        <label asp-for="Time"></label>
+        <input asp-for="Time" class="form-control" type="time" required />
+        <span asp-validation-for="Time"></span>
+        <small>Każdy termin trwa godzinę.</small>
+        <div class="actions">
+            <button class="btn">@(edit ? "Zapisz zmiany" : "Dodaj termin")</button>
+            <a asp-action="Index">Wróć</a>
+        </div>
+    </form>
+</section>

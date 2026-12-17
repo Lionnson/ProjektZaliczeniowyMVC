@@ -1,0 +1,30 @@
+@model Reservation
+@{ var admin = ViewContext.RouteData.Values["area"]?.ToString() == "Admin"; }
+<div class="actions">
+    @if (ViewContext.RouteData.Values["action"]?.ToString() != "Details")
+    {
+        <a asp-controller="Reservations" asp-action="Details" asp-route-id="@Model.Id">Szczegóły</a>
+    }
+    @if (Model.IsActive)
+    {
+        @if (admin && Model.Status == ReservationStatus.Pending)
+        {
+            <form method="post" asp-controller="Reservations" asp-action="Approve" asp-route-id="@Model.Id">
+                <input type="hidden" name="slotId" value="@Model.TimeSlotId" />
+                <button class="link">Zatwierdź</button>
+            </form>
+            <form method="post" asp-controller="Reservations" asp-action="Reject" asp-route-id="@Model.Id">
+                <input type="hidden" name="slotId" value="@Model.TimeSlotId" />
+                <button class="link">Odrzuć</button>
+            </form>
+        }
+        @if (!admin && Model.Service.IsActive)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id">Edytuj</a>
+        }
+        <form method="post" asp-controller="Reservations" asp-action="Cancel" asp-route-id="@Model.Id" data-confirm="Anulować rezerwację?">
+            <input type="hidden" name="slotId" value="@Model.TimeSlotId" />
+            <button class="link">Anuluj rezerwację</button>
+        </form>
+    }
+</div>

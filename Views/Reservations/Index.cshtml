@@ -1,0 +1,29 @@
+@model List<Reservation>
+@{ ViewData["Title"] = "Moje rezerwacje"; }
+<h1>Moje rezerwacje</h1>
+@if (Model.Count == 0)
+{
+    <p>Nie masz jeszcze żadnych rezerwacji.</p>
+    <a asp-controller="Services" asp-action="Index">Zobacz dostępne sale</a>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead><tr><th>Sala</th><th>Data</th><th>Godzina</th><th>Cena</th><th>Status</th><th>Działania</th></tr></thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td data-label="Sala">@r.Service.Name</td>
+                    <td data-label="Data">@r.TimeSlot.StartDateTime.ToString("dd.MM.yyyy")</td>
+                    <td data-label="Godzina">@r.TimeSlot.StartDateTime.ToString("HH:mm")</td>
+                    <td data-label="Cena">@r.Service.Price.ToString("0.##") zł</td>
+                    <td data-label="Status"><partial name="_ReservationStatus" model="r.Status" /></td>
+                    <td data-label="Działania"><partial name="_ReservationActions" model="r" /></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

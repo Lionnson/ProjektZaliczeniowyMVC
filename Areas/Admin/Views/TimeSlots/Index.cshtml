@@ -1,0 +1,36 @@
+@model List<TimeSlot>
+@{ ViewData["Title"] = "Terminy"; }
+<div class="heading"><h1>Terminy</h1><a class="btn" asp-action="Create">Dodaj termin</a></div>
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Sala</th><th>Data</th><th>Początek</th><th>Koniec</th><th>Status</th><th>Działania</th></tr></thead>
+        <tbody>
+        @foreach (var slot in Model)
+        {
+            var taken = slot.Reservations.Any(r => r.IsActive);
+            <tr>
+                <td data-label="Sala">@slot.Service.Name</td>
+                <td data-label="Data">@slot.StartDateTime.ToString("dd.MM.yyyy")</td>
+                <td data-label="Początek">@slot.StartDateTime.ToString("HH:mm")</td>
+                <td data-label="Koniec">@slot.EndDateTime.ToString("HH:mm")</td>
+                <td data-label="Status">@(slot.StartDateTime <= DateTime.Now ? "Miniony" : taken ? "Zajęty" : slot.Service.IsActive ? "Wolny" : "Sala nieaktywna")</td>
+                <td data-label="Działania">
+                    @if (slot.Reservations.Count == 0)
+                    {
+                        <div class="actions">
+                            <a asp-action="Edit" asp-route-id="@slot.Id">Edytuj</a>
+                            <form method="post" asp-action="Delete" asp-route-id="@slot.Id" data-confirm="Usunąć termin?">
+                                <button class="link">Usuń</button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <small>Ma historię rezerwacji</small>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

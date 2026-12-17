@@ -1,0 +1,8 @@
+@model ReservationStatus
+<span class="status @Model">@(Model switch
+{
+    ReservationStatus.Pending => "Oczekująca",
+    ReservationStatus.Approved => "Zatwierdzona",
+    ReservationStatus.Rejected => "Odrzucona",
+    _ => "Anulowana"
+})</span>

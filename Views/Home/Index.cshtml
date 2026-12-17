@@ -1,0 +1,19 @@
+@model List<Service>
+@{ ViewData["Title"] = "Sale prób muzycznych"; }
+@section Intro {
+    <section class="intro">
+        <div class="container">
+            <h1>Sale prób muzycznych</h1>
+            <p>Wynajmujemy wyposażone sale prób dla zespołów i muzyków indywidualnych. Wybierz salę i zarezerwuj godzinę próby.</p>
+            <a class="btn" asp-controller="Services" asp-action="Index">
+                Zobacz dostępne sale <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+}
+<h2>Nasze sale</h2>
+<partial name="_Rooms" model="Model" />
+<section class="how">
+    <h2>Jak zarezerwować salę?</h2>
+    <p>Zaloguj się, wybierz salę i wolną godzinę, a następnie wypełnij formularz. Status zgłoszenia sprawdzisz w zakładce „Moje rezerwacje”.</p>
+</section>

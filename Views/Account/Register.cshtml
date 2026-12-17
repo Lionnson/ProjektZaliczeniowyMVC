@@ -1,0 +1,14 @@
+@model RegisterForm
+@{ ViewData["Title"] = "Rejestracja"; }
+<section class="sheet">
+    <h1>Rejestracja</h1>
+    <form method="post" asp-action="Register">
+        <partial name="_Credentials" model="Model" />
+        <small>Minimum 8 znaków, w tym mała i wielka litera, cyfra i znak specjalny.</small>
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" required maxlength="128" />
+        <span asp-validation-for="ConfirmPassword"></span>
+        <button class="btn">Załóż konto</button>
+    </form>
+    <p>Masz już konto? <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Zaloguj się</a></p>
+</section>

@@ -1,0 +1,14 @@
+@model int
+@{
+    ViewData["Title"] = "Błąd";
+    var message = Model switch
+    {
+        403 => "Nie masz uprawnień do tej strony.",
+        404 => "Nie znaleziono strony lub wpisu.",
+        400 => "Formularz jest nieaktualny. Odśwież stronę i spróbuj ponownie.",
+        _ => "Nie udało się wykonać tej operacji. Spróbuj ponownie."
+    };
+}
+<h1>Błąd @Model</h1>
+<p>@message</p>
+<a asp-area="" asp-controller="Home" asp-action="Index">Wróć na stronę główną</a>

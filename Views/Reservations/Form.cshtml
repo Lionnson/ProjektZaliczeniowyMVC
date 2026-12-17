@@ -1,0 +1,52 @@
+@model ReservationForm
+@{
+    var edit = ViewContext.RouteData.Values["action"]?.ToString() == "Edit";
+    var id = ViewContext.RouteData.Values["id"];
+    ViewData["Title"] = edit ? "Edytuj rezerwację" : "Rezerwacja sali";
+}
+<section class="sheet">
+    <h1>@ViewData["Title"]</h1>
+    <p class="summary">@Model.Room.Name · @Model.Room.Price.ToString("0.##") zł za godzinę</p>
+    <form method="post" asp-action="@(edit ? "Edit" : "Create")" asp-route-id="@id">
+        <div asp-validation-summary="ModelOnly"></div>
+        <h2>Wybierz termin</h2>
+        <label asp-for="Date"></label>
+        <input asp-for="Date" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+        <span asp-validation-for="Date"></span>
+        <label asp-for="TimeSlotId"></label>
+        <select asp-for="TimeSlotId" class="form-select" required>
+            <option value="">Wybierz godzinę</option>
+            @foreach (var slot in Model.Slots)
+            {
+                <option value="@slot.Id" data-date="@slot.StartDateTime.ToString("yyyy-MM-dd")">@slot.StartDateTime.ToString("HH:mm")</option>
+            }
+        </select>
+        <span asp-validation-for="TimeSlotId"></span>
+        <p id="availability" role="status">@(Model.Slots.Count == 0 ? "Brak dostępnych terminów." : "")</p>
+        @if (edit)
+        {
+            <small>Po zmianie terminu rezerwacja będzie czekać na ponowne zatwierdzenie.</small>
+        }
+        <h2>Dane kontaktowe</h2>
+        <label asp-for="CustomerName"></label>
+        <input asp-for="CustomerName" class="form-control" autocomplete="name" maxlength="100" required />
+        <span asp-validation-for="CustomerName"></span>
+        <label asp-for="PhoneNumber"></label>
+        <input asp-for="PhoneNumber" class="form-control" type="tel" autocomplete="tel" maxlength="25" required />
+        <span asp-validation-for="PhoneNumber"></span>
+        <label asp-for="Notes"></label>
+        <textarea asp-for="Notes" class="form-control" maxlength="500" rows="3"></textarea>
+        <span asp-validation-for="Notes"></span>
+        <div class="actions">
+            <button class="btn">@(edit ? "Zapisz zmiany" : "Zarezerwuj")</button>
+            @if (edit)
+            {
+                <a asp-action="Index">Wróć</a>
+            }
+            else
+            {
+                <a asp-controller="Services" asp-action="Index">Wróć do sal</a>
+            }
+        </div>
+    </form>
+</section>
